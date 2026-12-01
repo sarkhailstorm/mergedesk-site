@@ -79,7 +79,7 @@
         <p>MergeDesk works in every Jira Service Management project as soon as it's installed. There's nothing to configure before your first merge.</p>
         <ol class="steps-list">
           <li><strong>Install it.</strong> A Jira admin installs MergeDesk from the <a href="https://marketplace.atlassian.com/apps/1372531683">Atlassian Marketplace</a>. Every site gets a 30-day free trial, and sites with up to 10 users don't pay.</li>
-          <li><strong>Open any service request.</strong> You'll find <strong>Merge duplicates</strong> in the request's <strong>•••</strong> menu, and a <strong>Duplicates</strong> panel in the right-hand column.</li>
+          <li><strong>Open any service request.</strong> You'll find <strong>MergeDesk: Combine Requests &amp; Stop Email Duplicates</strong> in the request's <strong>•••</strong> menu, and a <strong>MergeDesk</strong> panel in the right-hand column.</li>
           <li><strong>Optional: check the settings.</strong> Jira admins can open <strong>Settings (⚙) → Marketplace apps → MergeDesk</strong> to choose projects, emails and duplicate rules.</li>
         </ol>
         <div class="callout tip"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#bulb"/></svg><p>The defaults are chosen to be safe: duplicates close without emailing the customer, copied comments are internal notes, and a matching subject on its own only ever suggests a merge.</p></div>
@@ -87,17 +87,17 @@
 
       <section id="merge">
         <h2>Merge requests</h2>
-        <h3>From the Merge duplicates window</h3>
+        <h3>From the ••• menu</h3>
         <ol class="steps-list">
-          <li>Open the request you want to <strong>keep</strong>, then choose <strong>••• → Merge duplicates</strong>.</li>
+          <li>Open the request you want to <strong>keep</strong>, then choose <strong>••• → MergeDesk: Combine Requests &amp; Stop Email Duplicates</strong>.</li>
           <li>Tick the requests to merge into it. MergeDesk lists <strong>Likely duplicates</strong> it found and the customer's <strong>other open requests</strong>. To add any other request, search by its key (for example <code>SUP-12</code>) or by words from its summary.</li>
           <li>Click <strong>Review merge</strong>. MergeDesk shows how many comments, files, people and organizations will move, plus any warnings, such as requests from different customers or in different projects. If a duplicate has a different <strong>priority</strong>, <strong>assignee</strong> or <strong>due date</strong>, you choose which value to keep (see <a href="#fields">Fields that differ</a>).</li>
           <li>Click <strong>Merge</strong>. The merge runs in the background, so you can close the window. Big requests can take a minute.</li>
         </ol>
-        <h3>From the Duplicates panel</h3>
+        <h3>From the MergeDesk panel</h3>
         <p>When the <a href="#guard">duplicate guard</a> thinks a request repeats an earlier one, the panel shows <strong>Possible duplicate of SUP-12</strong> with the reason. Click <strong>Merge into SUP-12</strong> to merge it straight away.</p>
         <h3>Merge this request into another</h3>
-        <p>At the bottom of the Merge duplicates window, enter another request's key under <strong>Or merge SUP-14 into another request</strong>. Use this when you're looking at the duplicate rather than the request you want to keep.</p>
+        <p>At the bottom of the MergeDesk window, enter another request's key under <strong>Or merge SUP-14 into another request</strong>. Use this when you're looking at the duplicate rather than the request you want to keep.</p>
       </section>
 
       <section id="what-moves">
@@ -142,7 +142,7 @@
       <section id="undo">
         <h2>Undo</h2>
         <p>Every merge can be undone for <strong>7 days</strong> by default. A Jira admin can choose anything from 1 to 30 days.</p>
-        <p>Click <strong>Undo merge</strong> in the Merge duplicates window or the Duplicates panel. MergeDesk then:</p>
+        <p>Click <strong>Undo merge</strong> in the MergeDesk window or the MergeDesk panel. MergeDesk then:</p>
         <ul>
           <li>removes the comments, files, links, labels, participants, organizations and watchers the merge added;</li>
           <li>puts back any priority, assignee or due date the merge changed, unless someone has changed it since;</li>
@@ -171,7 +171,7 @@
           <li>Generic subjects like “Help” or “Question” are never matched.</li>
           <li>When a request is merged into one that was itself merged, the guard follows the chain to the request that's still open.</li>
         </ul>
-        <p>Suggestions appear in the request's Duplicates panel and at the top of the Merge duplicates window.</p>
+        <p>Suggestions appear in the request's MergeDesk panel and at the top of the MergeDesk window.</p>
       </section>
 
       <section id="settings">
@@ -234,7 +234,7 @@
 
       <section id="troubleshooting">
         <h2>Troubleshooting</h2>
-        <h3>I can't see Merge duplicates</h3>
+        <h3>I can't see MergeDesk in the ••• menu</h3>
         <p>Check that the project is a service project and isn't excluded in the <a href="#settings">Projects</a> setting, and that you can edit and transition the request.</p>
         <h3>The window says the licence isn't active</h3>
         <p>The trial or subscription has ended. A Jira admin can renew MergeDesk under <strong>Manage apps</strong>.</p>
