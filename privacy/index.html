@@ -40,7 +40,7 @@
     <div class="container">
       <div class="crumbs"><a href="/">MergeDesk</a> / Privacy policy</div>
       <h1>Privacy policy</h1>
-      <p>MergeDesk runs inside your Atlassian site and keeps as little as it can. This page explains exactly what it stores, why, and for how long. Last updated 10 November 2026.</p>
+      <p>MergeDesk runs inside your Atlassian site and keeps as little as it can. This page explains exactly what it stores, why, and for how long. Last updated 1 December 2026.</p>
     </div>
   </div>
 
@@ -66,9 +66,9 @@
       <section id="summary">
         <h2>In short</h2>
         <div class="summary-cards">
-          <div class="card"><div class="ic teal"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#cloud"/></svg></div><h3>Runs on Atlassian</h3><p>No MergeDesk servers. Your data never leaves your Atlassian site.</p></div>
-          <div class="card"><div class="ic"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#eye-off"/></svg></div><h3>We can't see your data</h3><p>Request content is copied between your own requests and never stored by the app.</p></div>
-          <div class="card"><div class="ic amber"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#users"/></svg></div><h3>Account ids only</h3><p>The only personal data is Atlassian account ids, removed when the undo window ends.</p></div>
+          <div class="card"><div class="ic teal"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#cloud"/></svg></div><h3>Runs on Atlassian</h3><p>No MergeDesk servers. Your data never leaves Atlassian.</p></div>
+          <div class="card"><div class="ic"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#eye-off"/></svg></div><h3>We can't see your content</h3><p>Comments, descriptions and files are copied between your own requests and never stored by the app.</p></div>
+          <div class="card"><div class="ic amber"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#users"/></svg></div><h3>Account ids, briefly</h3><p>Merge records keep account ids until the undo window ends; the admin history keeps who merged for 90 days.</p></div>
           <div class="card"><div class="ic green"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#shield"/></svg></div><h3>No tracking</h3><p>No analytics, ads or cookies, in the app or on this website.</p></div>
         </div>
       </section>
@@ -81,7 +81,7 @@
 
       <section id="where">
         <h2>Where MergeDesk runs</h2>
-        <p>MergeDesk is built on Atlassian Forge and qualifies as “Runs on Atlassian”. Its code runs on Atlassian's infrastructure, its storage is Forge hosted storage on your site, and it has no permission to contact any outside server. That's why we have no way to see your requests, customers or settings.</p>
+        <p>MergeDesk is built on Atlassian Forge and qualifies as “Runs on Atlassian”. Its code runs on Atlassian's infrastructure, its storage is Forge hosted storage on your site, and it has no permission to contact any outside server. That's why we have no way to see the content of your requests, your customers or your settings. The app's logs, which Atlassian shows us so we can fix problems, contain only request keys, ids, counts and short fixed messages. When a call to Jira fails, only its HTTP status code is logged; for other unexpected errors, the error type and a short error message.</p>
       </section>
 
       <section id="stored">
@@ -90,10 +90,11 @@
           <thead><tr><th>Data</th><th>Why</th><th>Kept</th></tr></thead>
           <tbody>
             <tr><td>Settings</td><td>The options your Jira admins choose, including any group names allowed to merge.</td><td>Until changed or uninstalled</td></tr>
-            <tr><td>Merge records</td><td>To run and undo a merge: the request keys, the steps the merge ran, the ids of comments, files, links, labels and organizations it added, any priority, assignee or due date it changed, and the account ids of the person who merged, of people it added as participants or watchers, and of assignees it changed.</td><td>Full details until the undo window ends (1–30 days, default 7), then reduced to request keys for 180 days</td></tr>
-            <tr><td>Merged-request index</td><td>Request keys, so later replies on a merged request can be forwarded.</td><td>180 days</td></tr>
-            <tr><td>History</td><td>What was merged, when, how and the result, shown to Jira admins.</td><td>90 days</td></tr>
+            <tr><td>Merge records</td><td>To run and undo a merge: the request keys, the steps the merge ran (including the names of files it copies), the ids of comments, files, links, labels and organizations it added, any priority, assignee or due date it changed, any warnings or error messages, and the account ids of the person who merged and of anyone who undid it, of people it added as participants or watchers, and of assignees it changed.</td><td>Full details until the undo window ends (1–30 days after the merge, default 7), then reduced to request keys, dates and counts for 180 days</td></tr>
+            <tr><td>Merged-request index</td><td>Request keys, so later replies on a merged request can be forwarded, and which merges went into each request.</td><td>180 days after the latest merge</td></tr>
+            <tr><td>History</td><td>What was merged, when, how, by whom (account id) and the result, shown to Jira admins.</td><td>90 days after the merge</td></tr>
             <tr><td>Duplicate suggestions</td><td>Stored on the request itself (as an issue property) so agents see them in the Duplicates panel.</td><td>With the request</td></tr>
+            <tr><td>Project keys</td><td>Your site's project keys, so the duplicate guard can recognise request keys in email subjects.</td><td>Refreshed at most hourly; until uninstalled</td></tr>
           </tbody>
         </table>
       </section>
@@ -101,7 +102,7 @@
       <section id="not-stored">
         <h2>What it doesn't do</h2>
         <ul>
-          <li>It doesn't store request content: comments, descriptions and files are copied from one of your requests to another, inside Jira, and nowhere else.</li>
+          <li>It doesn't store request content: comments, descriptions and files are copied from one of your requests to another, inside Jira, and nowhere else. (Until the undo window ends, a merge record holds the names of the files it copies and any error message Jira returned.)</li>
           <li>It doesn't store names or email addresses.</li>
           <li>It doesn't send data to us or to any third party.</li>
           <li>It doesn't use AI services, analytics or advertising.</li>
@@ -110,7 +111,7 @@
 
       <section id="personal">
         <h2>Personal data</h2>
-        <p>The only personal data MergeDesk stores is <strong>Atlassian account ids</strong>, kept in merge records so a merge can be undone and in the history. As Atlassian requires, the app reports these ids to Atlassian every week and erases any that belong to closed accounts.</p>
+        <p>The only personal data MergeDesk stores is <strong>Atlassian account ids</strong>, kept in merge records so a merge can be undone and in the history, plus anything that happens to be in the name of a copied file or in an error message, until the undo window ends. As Atlassian requires, the app reports these ids to Atlassian every week and erases any that belong to closed accounts.</p>
         <p>To access, correct or delete data the app holds about you, contact your Jira admin, who controls the site. You can also write to us and we'll help them.</p>
         <p><strong>Data residency:</strong> Forge hosted storage follows your site's data residency settings.</p>
       </section>
@@ -118,8 +119,8 @@
       <section id="retention">
         <h2>How long data is kept</h2>
         <ul>
-          <li><strong>Merge records:</strong> full details until the undo window ends; then account ids and step details are deleted and only request keys remain, for 180 days.</li>
-          <li><strong>History:</strong> 90 days.</li>
+          <li><strong>Merge records:</strong> full details until the undo window ends (counted from the merge); within a day after that, account ids and step details are deleted and only request keys, dates, counts and the merge's state remain, for 180 days. A merge that stops making progress is marked failed after 7 days and then handled the same way.</li>
+          <li><strong>History:</strong> 90 days after the merge.</li>
           <li><strong>After uninstalling:</strong> Atlassian deletes the app's stored data under its Forge data retention policy. Content already merged into your requests stays, as it's part of your Jira data.</li>
         </ul>
       </section>
@@ -178,6 +179,7 @@
         <h4>Legal</h4>
         <ul>
           <li><a href="/privacy/">Privacy policy</a></li>
+          <li><a href="/security/">Security policy</a></li>
           <li><a href="https://www.atlassian.com/licensing/marketplace/termsofuse" rel="noopener">End user terms</a></li>
           <li><a href="/support/#security">Report a security issue</a></li>
         </ul>

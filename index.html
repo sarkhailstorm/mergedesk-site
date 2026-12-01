@@ -316,13 +316,13 @@
       <div class="section-head reveal">
         <span class="kicker">Security and privacy</span>
         <h2>Your data never leaves Atlassian</h2>
-        <p>MergeDesk runs on Atlassian's Forge platform. There's no MergeDesk server, so there's nothing of yours for us to see.</p>
+        <p>MergeDesk runs on Atlassian's Forge platform. There's no MergeDesk server, so the content of your requests never reaches us.</p>
       </div>
       <div class="trust reveal">
         <div class="card"><div class="ic teal"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#cloud"/></svg></div><h3>Runs on Atlassian</h3><p>Built on Forge, with no outside servers or connections.</p></div>
-        <div class="card"><div class="ic"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#eye-off"/></svg></div><h3>No request content stored</h3><p>Comments and files only move between your own requests. MergeDesk keeps request keys, ids and settings.</p></div>
-        <div class="card"><div class="ic amber"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#users"/></svg></div><h3>Minimal personal data</h3><p>Only Atlassian account ids, kept for the undo window and then removed.</p></div>
-        <div class="card"><div class="ic green"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#lock"/></svg></div><h3>Your permissions apply</h3><p>People can only merge requests they can already edit and close, and you can limit merging to chosen groups.</p></div>
+        <div class="card"><div class="ic"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#eye-off"/></svg></div><h3>No request content stored</h3><p>Comments and files only move between your own requests. MergeDesk keeps request keys, ids and settings, plus the names of copied files and any error messages until the undo window ends.</p></div>
+        <div class="card"><div class="ic amber"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#users"/></svg></div><h3>Minimal personal data</h3><p>Atlassian account ids in merge records until the undo window ends, and who merged in the 90-day admin history.</p></div>
+        <div class="card"><div class="ic green"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#lock"/></svg></div><h3>Your permissions apply</h3><p>People can only merge requests they can already edit and close, and you can limit merging by hand to chosen groups.</p></div>
       </div>
     </div>
   </section>
@@ -416,6 +416,7 @@
         <h4>Legal</h4>
         <ul>
           <li><a href="/privacy/">Privacy policy</a></li>
+          <li><a href="/security/">Security policy</a></li>
           <li><a href="https://www.atlassian.com/licensing/marketplace/termsofuse" rel="noopener">End user terms</a></li>
           <li><a href="/support/#security">Report a security issue</a></li>
         </ul>

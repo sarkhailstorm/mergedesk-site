@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security policy · MergeDesk</title>
+  <meta name="description" content="How MergeDesk for Jira Service Management and its infrastructure are secured, how we handle vulnerabilities and incidents, and how to report a security issue.">
+  <link rel="canonical" href="https://mergedesk.findigo.in/security/">
+  <meta property="og:title" content="MergeDesk security policy">
+  <meta property="og:image" content="https://mergedesk.findigo.in/assets/og.png">
+  <meta name="theme-color" content="#090b12">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css?v=2">
+  <script>try{var t=localStorage.getItem('md-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script defer src="/assets/site.js?v=2"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">MergeDesk</a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/#how">How it works</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/docs/">Docs</a>
+      <a href="/support/">Support</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark"><svg class="icon moon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg></button>
+      <a class="btn btn-primary btn-sm" href="https://marketplace.atlassian.com/apps/1372531683">Get MergeDesk</a>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="container">
+      <div class="crumbs"><a href="/">MergeDesk</a> / Security policy</div>
+      <h1>Security policy</h1>
+      <p>How MergeDesk for Jira Service Management and the infrastructure it runs on are secured, how we handle vulnerabilities and security incidents, and how to report a problem. Last updated 1 December 2026.</p>
+    </div>
+  </div>
+
+  <div class="container doc-layout">
+    <aside class="doc-nav" aria-label="Sections">
+      <h5>On this page</h5>
+      <ul>
+        <li><a href="#summary">In short</a></li>
+        <li><a href="#infrastructure">Infrastructure</a></li>
+        <li><a href="#access">Access control</a></li>
+        <li><a href="#data">Data protection</a></li>
+        <li><a href="#logging">Monitoring and logging</a></li>
+        <li><a href="#development">Development and dependencies</a></li>
+        <li><a href="#vulnerabilities">Vulnerability management</a></li>
+        <li><a href="#incidents">Security incidents</a></li>
+        <li><a href="#report">Report a security issue</a></li>
+        <li><a href="#changes">Changes</a></li>
+      </ul>
+    </aside>
+
+    <article class="prose">
+      <section id="summary">
+        <h2>In short</h2>
+        <div class="summary-cards">
+          <div class="card"><div class="ic teal"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#cloud"/></svg></div><h3>Runs on Atlassian</h3><p>No MergeDesk servers, and no connections to anything outside Atlassian.</p></div>
+          <div class="card"><div class="ic green"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#lock"/></svg></div><h3>Your permissions apply</h3><p>Before merging or undoing for someone, MergeDesk checks with Jira, as that person, that they have the permissions the work needs.</p></div>
+          <div class="card"><div class="ic"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#eye-off"/></svg></div><h3>No credentials, no copies</h3><p>It never asks for passwords or tokens, and never copies comments, descriptions or files into its own storage.</p></div>
+          <div class="card"><div class="ic rose"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#shield"/></svg></div><h3>Clear fix deadlines</h3><p>We aim to acknowledge reports within one business day and fix them within Atlassian's deadlines.</p></div>
+        </div>
+      </section>
+
+      <section id="infrastructure">
+        <h2>Infrastructure</h2>
+        <p>MergeDesk is built on <a href="https://developer.atlassian.com/platform/forge/" rel="noopener">Atlassian Forge</a> and qualifies for Atlassian's <a href="https://developer.atlassian.com/platform/forge/runs-on-atlassian/" rel="noopener">Runs on Atlassian</a> program:</p>
+        <ul>
+          <li>Its code runs on Atlassian's infrastructure, and its data is kept in Forge hosted storage for your site, apart from duplicate suggestions, which are saved on the request itself in Jira. There is no MergeDesk server, database or other hosting of our own.</li>
+          <li>It has no permission to contact any outside server (no egress), no remote back end and no web triggers, so it can't send your data outside Atlassian and can't be called from the internet.</li>
+          <li>Its screens are built with Atlassian's UI Kit. They show only text and Atlassian's own components, never raw HTML or outside scripts.</li>
+        </ul>
+        <p>Security is shared with Atlassian as described in the <a href="https://developer.atlassian.com/platform/forge/shared-responsibility-model/" rel="noopener">Forge shared responsibility model</a>. Atlassian runs and secures the platform: the network, the runtime that keeps apps isolated, signing users in, keeping each site's storage separate, and encrypting stored data. We are responsible for what MergeDesk does: who may do what through it, what it stores and for how long, and keeping each site's data apart in our code.</p>
+      </section>
+
+      <section id="access">
+        <h2>Access control and authentication</h2>
+        <ul>
+          <li><strong>Signing in is Atlassian's.</strong> People use MergeDesk inside Jira, signed in with their Atlassian account. MergeDesk never asks for passwords, API tokens or any other credentials.</li>
+          <li><strong>Your Jira permissions apply.</strong> Merges and undos run in the background as the app. Before a merge, or its preview, MergeDesk asks Jira, as the person, whether they can browse, edit, transition and add comments on every request involved, and resolve the requests being closed. In service projects they must also be an agent. Optional steps, such as copying files, watchers and links or changing the assignee, are skipped when the person lacks that permission. Before an undo, which deletes only what the merge added (including replies it forwarded), puts back any fields it changed and reopens the duplicates, it checks browse, edit and transition (and agent access) on every request.</li>
+          <li><strong>Searches respect permissions.</strong> Searches and lists of other requests run as the person viewing them, so Jira leaves out anything they can't open, and duplicate suggestions are shown only for requests they can open. When a person merges, links to other issues are copied only if they can see and link those issues. A merge shown on a request lists the keys of the requests involved; its warnings, errors and undo button appear only to people who can open all of them.</li>
+          <li><strong>Admin-only settings.</strong> Only Jira administrators can view or change MergeDesk's settings and see or export the full merge history. Agents see the merges that involve a request on that request. Admins can limit who can merge by hand to chosen groups (Jira admins can always merge), and limit all merging, including the duplicate guard, to chosen projects.</li>
+          <li><strong>Careful automation.</strong> The duplicate guard checks each new customer request in the projects you enable, without a person involved. It merges a request automatically only when its sender is already the requester or a participant of the other request. By default it also closes requests whose subject starts like an out-of-office reply or a bounce message. Everything else becomes a suggestion for an agent to review, and admins can change or turn off each rule.</li>
+          <li><strong>Reply forwarding.</strong> Replies later added to a merged request are copied to the request it was merged into, as internal notes by default, so they aren't lost.</li>
+          <li><strong>Restricted comments stay put.</strong> Comments limited to a role or group are never copied or forwarded to another request. Files are copied with a request's other attachments, including files added in those comments; turn off copying attachments if that matters for your projects.</li>
+          <li><strong>Our own access.</strong> MergeDesk's source code is kept in a private repository. Only the developer has access to the app in Atlassian's developer console and can deploy new versions, with their own Atlassian account.</li>
+        </ul>
+      </section>
+
+      <section id="data">
+        <h2>Data protection</h2>
+        <ul>
+          <li><strong>Minimal data.</strong> MergeDesk stores its settings; a record of each merge (request keys, the steps it runs, including the names of files it copies, the ids of what it added, any priority, assignee or due date it changed, any warnings or error messages, and the account ids of who merged or undid it and of the people and assignees it changed); an index of merged requests so later replies can be forwarded; a history for admins; and a list of your site's project keys, which the duplicate guard uses to recognise request keys in email subjects. It never copies comments, descriptions or files into its own storage: those are copied between your own requests, inside Jira. Apart from Atlassian account ids, the only personal data it may hold is whatever appears in a file name or an error message, and only until the undo window ends. Details are in the <a href="/privacy/">privacy policy</a>.</li>
+          <li><strong>Retention.</strong> Within a day after the undo window ends (1–30 days after the merge, 7 by default), a merge record's details are removed, leaving only request keys, dates, counts and the merge's state, which are deleted 180 days later. History entries, which include the account id of the person who merged, are deleted 90 days after the merge. A merge that stops making progress is marked failed after 7 days and then cleaned up the same way. Every week the app reports the account ids it stores to Atlassian and erases those of closed accounts, as Atlassian requires.</li>
+          <li><strong>Encryption.</strong> Your browser reaches Jira, MergeDesk's screens and this website over HTTPS (TLS). Atlassian encrypts the data it stores for Forge apps at rest.</li>
+          <li><strong>Data residency.</strong> MergeDesk's data in Forge hosted storage follows your Jira site's data residency: when your site is pinned to a location, so is that data. Duplicate suggestions live in Jira itself. Atlassian may sometimes run the app's code outside that location.</li>
+          <li><strong>Separate sites.</strong> Atlassian keeps each site's storage separate. Anything MergeDesk holds in memory is kept per site or per job, so one site's information is never used for another.</li>
+          <li><strong>After uninstalling.</strong> Atlassian deletes the app's data in Forge hosted storage under its data lifecycle policy. What MergeDesk added to your requests stays, as it's part of your Jira data: copied comments and files, links, the "merged" label, notes on merged duplicates and the duplicate suggestions saved on requests.</li>
+        </ul>
+      </section>
+
+      <section id="logging">
+        <h2>Monitoring and logging</h2>
+        <ul>
+          <li>MergeDesk is written to log only request keys, comment and merge ids, counts and short fixed messages. When a call to Jira fails, only the HTTP status code is logged, never the text Jira sent back. For other unexpected errors, the error type and a short error message are logged. MergeDesk doesn't log request content, names, email addresses, credentials or tokens.</li>
+          <li>We check the app's logs and the error metrics in Atlassian's developer console regularly and after each release. We are a one-person business, not a round-the-clock operations team. Your site admins can turn off our access to your site's logs at any time.</li>
+          <li>Jira administrators can see the merge history on MergeDesk's admin page and copy it out as CSV (the latest 2,000 merges): what was merged, when, how and with what result.</li>
+        </ul>
+      </section>
+
+      <section id="development">
+        <h2>Development and dependencies</h2>
+        <ul>
+          <li>MergeDesk's only direct runtime dependencies are Atlassian's Forge packages and React. The packages they depend on are covered by the audit below.</li>
+          <li>Production releases go through our release check, which our production deploy command runs first: the automated test suite, including tests for the permission checks above, and <code>npm audit</code> on the app's production dependencies. The check fails, and nothing is deployed, if npm audit reports any vulnerability.</li>
+          <li>We update the Forge packages as part of each release, and fix vulnerable dependencies within the Security Bug Fix Policy timeframes below.</li>
+        </ul>
+      </section>
+
+      <section id="vulnerabilities">
+        <h2>Vulnerability management</h2>
+        <ol class="steps-list">
+          <li><strong>Reporting.</strong> Vulnerabilities reach us from researchers and customers (see <a href="#report">Report a security issue</a>), from Atlassian through its Marketplace security (AMS) tickets, and from our own dependency audits.</li>
+          <li><strong>Triage.</strong> We aim to acknowledge a report within one business day (India time). We then confirm the problem and rate its severity with CVSS, as Atlassian's policy does.</li>
+          <li><strong>Fix.</strong> We fix vulnerabilities within the timeframes of Atlassian's <a href="https://developer.atlassian.com/platform/marketplace/security-bugfix-policy/" rel="noopener">Marketplace Security Bug Fix Policy</a> for cloud apps: critical within 10 days, high within 4 weeks, medium within 12 weeks and low within 25 weeks, critical ones first. Because MergeDesk is a Forge app, a fix that doesn't change its permissions is installed on every site automatically when it's released; a change to its permissions waits until each site admin approves it.</li>
+          <li><strong>Communication.</strong> We tell Atlassian promptly about any vulnerability we find in MergeDesk. For a critical vulnerability we also tell affected customers, using Atlassian's vulnerability notification template: what happened, which versions were affected and what was done. We email the contacts Atlassian gives us for each licence, and ask Atlassian to reach anyone we can't contact. We keep the reporter informed throughout.</li>
+        </ol>
+      </section>
+
+      <section id="incidents">
+        <h2>Security incidents</h2>
+        <p>If we learn of a security incident affecting MergeDesk or customer data, we follow Atlassian's <a href="https://developer.atlassian.com/platform/marketplace/app-security-incident-management-guidelines/" rel="noopener">app security incident management guidelines</a>:</p>
+        <ol class="steps-list">
+          <li><strong>Contain it</strong> as quickly as possible, for example by releasing a fix or a version with the affected feature turned off, or by asking Atlassian to disable the app.</li>
+          <li><strong>Tell Atlassian</strong> promptly, and no later than 24 hours after we become aware of it, through a priority ticket in Atlassian's ecosystem service desk, and keep them updated until it's resolved.</li>
+          <li><strong>Tell affected customers</strong> within 72 hours of identifying the incident where possible, by email to the contacts Atlassian gives us for each licence (and through Atlassian for anyone we can't reach): what happened, what data was affected, what we've done and any steps they should take.</li>
+          <li><strong>Review it</strong> afterwards, fix the cause, and share what we learned with Atlassian.</li>
+        </ol>
+      </section>
+
+      <section id="report">
+        <h2>Report a security issue</h2>
+        <p>Email <a href="mailto:support@findigo.in?subject=Security">support@findigo.in</a> with “Security” in the subject. Please include the steps to reproduce the problem and its impact. We aim to confirm receipt within one business day (India time), and we'll keep you updated and tell you when it's fixed.</p>
+        <p>Please test only on Atlassian sites you own or are allowed to test, don't access or change other people's data, and give us a reasonable time to fix the problem before telling anyone else.</p>
+      </section>
+
+      <section id="changes">
+        <h2>Changes</h2>
+        <p>We update this page when our security practices change and change the date at the top. Questions about security: <a href="mailto:support@findigo.in?subject=Security">support@findigo.in</a>.</p>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">MergeDesk</a>
+        <p>Merge duplicate requests in Jira Service Management. Made by Findigo.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/#security">Security</a></li>
+          <li><a href="https://marketplace.atlassian.com/apps/1372531683">Atlassian Marketplace</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="/docs/">Documentation</a></li>
+          <li><a href="/docs/#getting-started">Getting started</a></li>
+          <li><a href="/guides/merge-duplicate-requests/">How to merge duplicate requests</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="mailto:support@findigo.in">support@findigo.in</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy/">Privacy policy</a></li>
+          <li><a href="/security/">Security policy</a></li>
+          <li><a href="https://www.atlassian.com/licensing/marketplace/termsofuse" rel="noopener">End user terms</a></li>
+          <li><a href="/support/#security">Report a security issue</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span data-year>2026</span> Sarkhail Niyazi, trading as Findigo</span>
+      <span>Jira and Jira Service Management are trademarks of Atlassian. MergeDesk is not made or endorsed by Atlassian.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
