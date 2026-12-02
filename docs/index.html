@@ -90,12 +90,12 @@
         <h3>From the ••• menu</h3>
         <ol class="steps-list">
           <li>Open the request you want to <strong>keep</strong>, then choose <strong>••• → MergeDesk: Combine Requests &amp; Stop Email Duplicates</strong>.</li>
-          <li>Tick the requests to merge into it. MergeDesk lists the customer's <strong>other open requests</strong> from the last 14 days. A request the <a href="#guard">duplicate guard</a> flagged is quickest to merge from its own panel (see below). To add another request from the same project, search by its key (for example <code>SUP-12</code>) or by words from its summary.</li>
+          <li>Tick the requests to merge into it. MergeDesk lists <strong>Likely duplicates</strong> the <a href="#guard">duplicate guard</a> flagged and the customer's <strong>other open requests</strong> from the last 14 days. To add another request from the same project, search by its key (for example <code>SUP-12</code>) or by words from its summary.</li>
           <li>Click <strong>Review merge</strong>. MergeDesk shows how many comments, files, people and organizations will move, plus any warnings, such as requests from different customers or in different projects. If a duplicate has a different <strong>priority</strong>, <strong>assignee</strong> or <strong>due date</strong>, you choose which value to keep (see <a href="#fields">Fields that differ</a>).</li>
           <li>Click <strong>Merge</strong>. The merge runs in the background, so you can close the window. Big requests can take a minute.</li>
         </ol>
         <h3>From the MergeDesk panel</h3>
-        <p>When the <a href="#guard">duplicate guard</a> thinks a request repeats an earlier one, the panel shows <strong>Possible duplicate of SUP-12</strong> with the reason. Click <strong>Merge into SUP-12</strong> to merge it straight away.</p>
+        <p>When the <a href="#guard">duplicate guard</a> thinks a request repeats an earlier one, the panel shows <strong>Possible duplicate of SUP-12</strong> with the reason. Click <strong>Merge into SUP-12</strong> to merge it straight away. On SUP-12 itself, the panel shows <strong>Likely duplicate: SUP-15</strong> with a <strong>Merge SUP-15 here</strong> button.</p>
         <h3>Merge this request into another</h3>
         <p>At the bottom of the MergeDesk window, enter another request's key under <strong>Or merge SUP-14 into another request</strong>. Use this when you're looking at the duplicate rather than the request you want to keep.</p>
       </section>
@@ -173,7 +173,7 @@
           <li>The guard only acts on new customer requests in enabled service projects, and only merges into requests in enabled service projects.</li>
           <li>If the matching request was itself merged into another, the guard follows the chain to the request that was kept, and only suggests if the sender isn't on that one.</li>
         </ul>
-        <p>Suggestions appear on the new request: in its MergeDesk panel and at the top of its MergeDesk window.</p>
+        <p>Suggestions appear on both requests. The new request's MergeDesk panel and window offer to merge it into the earlier one. The earlier request lists it under <strong>Likely duplicates</strong> in its MergeDesk window, and its panel offers <strong>Merge here</strong>.</p>
       </section>
 
       <section id="settings">

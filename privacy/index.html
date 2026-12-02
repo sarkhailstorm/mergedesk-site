@@ -40,7 +40,7 @@
     <div class="container">
       <div class="crumbs"><a href="/">MergeDesk</a> / Privacy policy</div>
       <h1>Privacy policy</h1>
-      <p>MergeDesk runs inside your Atlassian site and keeps as little as it can. This page explains exactly what it stores, why, and for how long. Last updated 1 December 2026.</p>
+      <p>MergeDesk runs inside your Atlassian site and keeps as little as it can. This page explains exactly what it stores, why, and for how long. Last updated 2 December 2026.</p>
     </div>
   </div>
 
@@ -93,7 +93,7 @@
             <tr><td>Merge records</td><td>To run and undo a merge: the request keys, the steps the merge ran (including the names of files it copies), the ids of comments, files, links, labels and organizations it added, any priority, assignee or due date it changed, any warnings or error messages, and the account ids of the person who merged and of anyone who undid it, of people it added as participants or watchers, and of assignees it changed.</td><td>Full details until the undo window ends (1–30 days after the merge, default 7), then reduced to request keys, dates and counts for 180 days</td></tr>
             <tr><td>Merged-request index</td><td>Request keys, so later replies on a merged request can be forwarded, and which merges went into each request.</td><td>180 days after the latest merge</td></tr>
             <tr><td>History</td><td>What was merged, when, how, by whom (account id) and the result, shown to Jira admins.</td><td>90 days after the merge</td></tr>
-            <tr><td>Duplicate suggestions</td><td>Stored on the request itself (as an issue property) so agents see them in the MergeDesk panel.</td><td>With the request</td></tr>
+            <tr><td>Duplicate suggestions</td><td>Stored on the requests involved (as issue properties): the new request keeps which requests it may duplicate, and each of those keeps the new request's key. Agents see them in the MergeDesk panel and window.</td><td>With the request</td></tr>
             <tr><td>Project keys</td><td>Your site's project keys, so the duplicate guard can recognise request keys in email subjects.</td><td>Refreshed at most hourly; until uninstalled</td></tr>
           </tbody>
         </table>
