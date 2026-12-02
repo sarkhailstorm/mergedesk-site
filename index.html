@@ -68,7 +68,7 @@
       <div>
         <span class="eyebrow"><span class="dot"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg></span>For Jira Service Management Cloud · Runs on Atlassian</span>
         <h1>Merge duplicate requests.<br><span class="grad-text">Keep one conversation.</span></h1>
-        <p class="lead">Jira Service Management can't merge requests. MergeDesk can. It moves every comment, file and person into one request, closes the duplicates without confusing customer emails, and catches email duplicates the moment they arrive.</p>
+        <p class="lead">Jira Service Management can't merge requests. MergeDesk can. It moves the comments, files and people into one request, closes the duplicates without confusing customer emails, and catches email duplicates the moment they arrive.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://marketplace.atlassian.com/apps/1372531683">Try it free <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"/></svg></a>
           <a class="btn btn-ghost" href="#how">See how it works</a>
@@ -87,7 +87,7 @@
             <h4>MergeDesk: Combine Requests &amp; Stop Email Duplicates</h4>
             <p class="intro">Pick requests to merge into SUP-12. Their comments, files and people are copied here, and you can undo this.</p>
             <div class="group-title">Likely duplicates</div>
-            <div class="row on"><span class="cb"></span><span class="key">SUP-14</span><span class="summary">RE: Printer on floor 3 is jammed</span><span class="note">Reply from another address</span></div>
+            <div class="row on"><span class="cb"></span><span class="key">SUP-14</span><span class="summary">RE: SUP-12 Printer on floor 3 is jammed</span><span class="note">Reply from another address</span></div>
             <div class="row on"><span class="cb"></span><span class="key">SUP-15</span><span class="summary">re: sup-12 still jammed</span><span class="note">Mentions SUP-12</span></div>
             <div class="group-title">Other open requests from this customer</div>
             <div class="row"><span class="cb"></span><span class="key">SUP-9</span><span class="summary">Laptop can't connect to the VPN</span></div>
@@ -128,19 +128,19 @@
         <div class="source">
           <div class="mail">From: anna@team.example</div>
           <h3>A reply from another address</h3>
-          <p>Jira can't match the sender, so the reply opens a new request.</p>
-          <span class="fix"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#merge"/></svg>Merged automatically</span>
+          <p>Jira can't match the sender, so the reply opens a new request. If it names the ticket key, an agent decides, since merging adds the sender to the request.</p>
+          <span class="fix"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#users"/></svg>Suggested to agents</span>
         </div>
         <div class="source">
           <div class="mail">Subject: re: sup-12 still jammed</div>
           <h3>Ticket keys in lower case</h3>
-          <p>Jira only spots a ticket key typed exactly. MergeDesk reads it in any case.</p>
+          <p>Jira only spots a ticket key typed exactly. MergeDesk reads it in any case, and merges when the sender is already on that request.</p>
           <span class="fix"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#merge"/></svg>Merged automatically</span>
         </div>
         <div class="source">
-          <div class="mail">Subject: Thanks!</div>
+          <div class="mail">Subject: RE: Printer jammed</div>
           <h3>“Thanks” on a resolved request</h3>
-          <p>A one-word reply to a closed request starts a whole new one.</p>
+          <p>A one-word reply to a closed request starts a whole new one. MergeDesk merges it back when it's from the same person, with the same subject, within 30 days.</p>
           <span class="fix"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#merge"/></svg>Merged automatically</span>
         </div>
         <div class="source">
@@ -169,7 +169,7 @@
             <h3>A full merge, not just a link</h3>
             <p>Pick the duplicates, check the summary, merge. MergeDesk copies everything into the request you keep:</p>
             <ul class="ticklist">
-              <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>Every comment in date order, labelled with who wrote it and when</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>Comments in date order, labelled with who wrote them and when</li>
               <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>Internal notes stay internal</li>
               <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>Attachments up to 100 MB each</li>
               <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>Requesters, participants and organizations, so nobody drops off the thread</li>
@@ -198,9 +198,9 @@
         <div class="card span-3 reveal">
           <div class="ic teal"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#radar"/></svg></div>
           <h3>Duplicate guard for new requests</h3>
-          <p>Checks each new request against the same person's recent ones. For every rule, choose: merge automatically, suggest to agents, or off. A matching subject alone never triggers a merge.</p>
+          <p>Checks each new request against the same person's recent ones. For every rule, choose: merge automatically, suggest to agents, or off. It only merges automatically into a request the sender is already on.</p>
           <div class="rules">
-            <div class="rule"><span>Ticket key in the subject, any case</span><span class="lozenge lz-green">Merge</span></div>
+            <div class="rule"><span>Ticket key in the email, any case</span><span class="lozenge lz-green">Merge</span></div>
             <div class="rule"><span>Reply to a recently resolved request</span><span class="lozenge lz-green">Merge</span></div>
             <div class="rule"><span>Same person, same subject, still open</span><span class="lozenge lz-purple">Suggest</span></div>
             <div class="rule"><span>Out-of-office and bounces</span><span class="lozenge lz-grey">Close quietly</span></div>
@@ -210,7 +210,7 @@
         <div class="card span-2 reveal">
           <div class="ic"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#forward"/></svg></div>
           <h3>Replies find their way</h3>
-          <p>Customers keep replying to old email threads. Anything added to a merged request is copied to the one you kept.</p>
+          <p>Customers keep replying to old email threads. New replies and comments on a merged request are copied to the one you kept.</p>
         </div>
         <div class="card span-2 reveal">
           <div class="ic amber"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#undo"/></svg></div>
@@ -235,8 +235,8 @@
         <p>No setup needed: MergeDesk works in every service project as soon as it's installed.</p>
       </div>
       <div class="steps reveal">
-        <div class="step"><h3>Open the request you want to keep</h3><p>Choose <strong>MergeDesk: Combine Requests &amp; Stop Email Duplicates</strong> from its ••• menu, or click <strong>Merge</strong> in the MergeDesk panel when MergeDesk spots one for you.</p></div>
-        <div class="step"><h3>Pick and review</h3><p>Tick the suggested duplicates or search by key or words. MergeDesk shows exactly what will move and warns about anything unusual.</p></div>
+        <div class="step"><h3>Open the request you want to keep</h3><p>Choose <strong>MergeDesk: Combine Requests &amp; Stop Email Duplicates</strong> from its ••• menu. When MergeDesk spots a duplicate, you can also click <strong>Merge into</strong> in the duplicate's MergeDesk panel.</p></div>
+        <div class="step"><h3>Pick and review</h3><p>Tick the customer's other open requests or search by key or words. MergeDesk shows exactly what will move and warns about anything unusual.</p></div>
         <div class="step"><h3>Merge</h3><p>It runs in the background, even for big requests. The duplicates close quietly, linked to the request you kept.</p></div>
       </div>
     </div>
@@ -254,7 +254,7 @@
         <table class="compare">
           <thead><tr><th scope="col"><span class="sr-only">What you need</span></th><th scope="col">Link as duplicate</th><th scope="col" class="us">MergeDesk</th></tr></thead>
           <tbody>
-            <tr><td>The whole conversation in one place</td><td><span class="no"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#x"/></svg>Split across requests</span></td><td class="us"><span class="yes"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>Every comment, note and file together</span></td></tr>
+            <tr><td>The whole conversation in one place</td><td><span class="no"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#x"/></svg>Split across requests</span></td><td class="us"><span class="yes"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>Comments, notes and files together</span></td></tr>
             <tr><td>Everyone stays on the thread</td><td><span class="no"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#x"/></svg>People on the duplicate are left out</span></td><td class="us"><span class="yes"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>Requesters and participants added</span></td></tr>
             <tr><td>Closing the duplicate</td><td><span class="no"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#x"/></svg>“Resolved” email and survey</span></td><td class="us"><span class="yes"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>Closed quietly, with a portal note</span></td></tr>
             <tr><td>Later replies to the duplicate</td><td><span class="no"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#x"/></svg>Land on a closed request</span></td><td class="us"><span class="yes"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>Forwarded to the request you kept</span></td></tr>
@@ -349,15 +349,15 @@
         </details>
         <details>
           <summary>Can I undo a merge?</summary>
-          <p>Yes, for 7 days by default; your Jira admin can choose anything from 1 to 30. Undo deletes what the merge added, puts back any fields it changed and reopens the duplicates, without emailing the customer.</p>
+          <p>Yes, for 7 days by default; your Jira admin can choose anything from 1 to 30. Undo deletes what the merge added, puts back any fields it changed and reopens the duplicates, without emailing the customer if they were closed quietly.</p>
         </details>
         <details>
           <summary>Will it merge requests just because the subjects match?</summary>
-          <p>No. A matching subject alone only ever suggests a merge to an agent. Automatic merges need stronger evidence, such as the request's key in the subject or a reply in the same email thread. If the emails mention different order or ticket numbers, MergeDesk only suggests.</p>
+          <p>Not on the subject alone. Subjects are only compared between requests from the same person (as requester or participant). A match with one of their open requests from the last 72 hours is suggested to an agent by default, and is never merged automatically if the emails mention different order or ticket numbers. A same-subject reply to a request resolved in the last 30 days is merged into it by default. Automatic merges only ever go into a request the sender is already on.</p>
         </details>
         <details>
           <summary>Who can merge requests?</summary>
-          <p>Anyone who can edit and close both requests in Jira, checked before every merge and every undo. Admins can also limit merging to members of chosen groups.</p>
+          <p>Agents who can edit, comment on and transition every request in the merge, and close the duplicates, checked in Jira before every merge and every undo. Admins can also limit merging to members of chosen groups.</p>
         </details>
         <details>
           <summary>Does it use AI?</summary>

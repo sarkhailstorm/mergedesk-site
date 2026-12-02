@@ -26,7 +26,7 @@
     "description": "Jira Service Management can't merge requests or tickets, only link them. How to merge duplicates by hand, what gets lost, and how to merge them properly in one step.",
     "image": "https://mergedesk.findigo.in/assets/og.png",
     "datePublished": "2026-11-23",
-    "dateModified": "2026-11-23",
+    "dateModified": "2026-12-02",
     "mainEntityOfPage": "https://mergedesk.findigo.in/guides/merge-duplicate-requests/",
     "author": { "@type": "Organization", "name": "Findigo", "url": "https://mergedesk.findigo.in/" },
     "publisher": { "@type": "Organization", "name": "Findigo", "url": "https://mergedesk.findigo.in/" }
@@ -122,7 +122,7 @@
         <p>MergeDesk is our app for Jira Service Management Cloud that adds a real merge. It works in every service project as soon as it's installed.</p>
         <ol class="steps-list">
           <li>Open the request you want to keep and choose <strong>••• → MergeDesk: Combine Requests &amp; Stop Email Duplicates</strong>.</li>
-          <li>Tick the duplicates. MergeDesk lists the likely duplicates it found and the customer's other open requests, and you can search for any other request by key or words.</li>
+          <li>Tick the duplicates. MergeDesk lists the customer's other open requests, and you can search the project for any other request by key or words.</li>
           <li>Click <strong>Review merge</strong> to see exactly how many comments, files and people will move. If the requests have a different priority, assignee or due date, choose which one to keep.</li>
           <li>Click <strong>Merge</strong>. It runs in the background, even for big requests.</li>
         </ol>
@@ -145,12 +145,12 @@
         <h2>Stopping email duplicates before they pile up</h2>
         <p>Merging fixes duplicates after the fact. MergeDesk's <strong>duplicate guard</strong> also checks each new request against the same customer's recent ones as it arrives. For each rule, an admin chooses whether it merges automatically, suggests a merge to agents, or does nothing.</p>
         <ul>
-          <li><strong>Ticket key in the subject, in any letter case:</strong> merged automatically by default.</li>
-          <li><strong>A reply to a request resolved in the last 30 days:</strong> merged automatically by default.</li>
+          <li><strong>Ticket key in the subject or the start of the email, in any letter case:</strong> merged automatically by default when the sender is already on that request, otherwise suggested to agents.</li>
+          <li><strong>A reply from the same person, with the same subject, to a request resolved in the last 30 days:</strong> merged automatically by default.</li>
           <li><strong>Same person, same subject, still open:</strong> suggested to agents by default.</li>
-          <li><strong>Out-of-office replies and bounces:</strong> closed quietly by default.</li>
+          <li><strong>Out-of-office replies and bounces:</strong> closed quietly by default, or merged into an earlier request from the same person with the same subject.</li>
         </ul>
-        <div class="callout tip"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#bulb"/></svg><p>A matching subject on its own never triggers an automatic merge, and if two emails mention different order or ticket numbers, MergeDesk only suggests. Suggestions appear in the request's MergeDesk panel.</p></div>
+        <div class="callout tip"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#bulb"/></svg><p>MergeDesk only merges automatically into a request the sender is already on, as requester or participant. Subjects are only compared between requests from the same person, and if two open requests with the same subject mention different order or ticket numbers, MergeDesk only suggests. Suggestions appear in the new request's MergeDesk panel.</p></div>
       </section>
 
       <section id="questions">
